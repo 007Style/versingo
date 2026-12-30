@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const people = ['Alex', 'Priya', 'Sam', 'Jordan', 'Mei'];
+---
+
+<Layout title="Versingo Technologies" accent="cyan" description="Versingo Technologies builds local-first business software for professionals: HoneyDue-Flow, HoneyDue Always Invite and HoneyDue Calendar Sync.">
+  <PageHero label="versingo technologies" colors={['#04c2f0', '#ffb020', '#7dd3fc']} subtitle="Business software for professionals who are tired of tools that do too little, or know too much. The HoneyDue family is where it starts.">
+    <Fragment slot="title">Tools that work <span class="text-cyan">for</span> you, <span class="text-honey">quietly</span>.</Fragment>
+    <a href="#flow" class="btn btn-solid">Meet HoneyDue ↓</a>
+    <a href="/contact/" class="btn btn-ghost">Ask about early access</a>
+  </PageHero>
+
+  <!-- FLOW -->
+  <section id="flow" class="max-w-7xl mx-auto px-5 md:px-8 py-16 scroll-mt-20">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="label mb-3" style="color:#ffb020">// 01 · HoneyDue-Flow</p>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-5">Email campaigns and outreach, <span class="text-honey">processed locally</span>.</h2>
+        <p class="text-mist text-lg mb-6">Built for professional sellers, recruiters and networkers who lose leads because they forget to follow up. Build a cadence, and HoneyDue-Flow handles the rest, from your own mailbox, on your own machine.</p>
+        <ul class="space-y-3 text-snow/90">
+          <li class="flex gap-3"><span class="text-honey">✦</span> Sends email from your own mailbox</li>
+          <li class="flex gap-3"><span class="text-honey">✦</span> Reminds you to send LinkedIn messages and make calls, with the draft and notes ready</li>
+          <li class="flex gap-3"><span class="text-honey">✦</span> Stops automatically when they reply</li>
+          <li class="flex gap-3"><span class="text-honey">✦</span> No server, no account, no telemetry</li>
+        </ul>
+      </div>
+      <div class="card c-honey p-8 reveal" data-tilt style="--d:120ms; --c-solid:#ffb020">
+        <div class="flex items-center gap-4 mb-8">
+          <img src="/img/honeydue-flow.png" alt="HoneyDue-Flow app icon" class="w-14 h-14 rounded-xl" width="56" height="56" loading="lazy" />
+          <div><p class="font-bold text-xl">HoneyDue-Flow</p><p class="font-mono text-xs text-mist">desktop follow-up engine</p></div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 font-mono text-xs text-center">
+          {[['✉️', 'Email', 'day 0'], ['💼', 'LinkedIn', 'day 3'], ['📞', 'Call', 'day 5'], ['✉️', 'Email', 'day 8']].map(([e, n, d], i) => (
+            <div class="rounded-lg border border-white/20 bg-white/5 py-4" style={`--c:255 176 32; animation: stepLight 8s ease-in-out ${i * 2}s infinite`}>
+              <div class="text-xl mb-1">{e}</div><div class="text-snow">{n}</div><div class="text-mist">{d}</div>
+            </div>
+          ))}
+        </div>
+        <div class="mt-6 rounded-lg border border-dashed border-honey/40 bg-honey/5 p-4 font-mono text-xs text-honey flex items-center gap-3">
+          <span class="relative flex w-3 h-3"><span class="absolute inset-0 rounded-full bg-honey" style="animation: pulseRing 2s ease-out infinite"></span><span class="relative w-3 h-3 rounded-full bg-honey"></span></span>
+          They replied? The flow stops itself.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALWAYS INVITE -->
+  <section class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="card c-cyan p-8 order-2 lg:order-1 reveal" data-tilt>
+        <p class="font-mono text-xs text-mist mb-1">Weekly leadership sync</p>
+        <p class="font-bold text-xl mb-6">You were invited. <span class="text-cyan">So were they.</span></p>
+        <div class="space-y-3">
+          {people.map((p, i) => (
+            <div class="flex items-center gap-3 rounded-lg bg-white/5 border border-white/10 px-4 py-3" style={`animation: pop .6s cubic-bezier(.2,.8,.2,1) ${0.2 + i * 0.25}s both`}>
+              <span class="w-8 h-8 rounded-full grid place-items-center text-xs font-bold text-ink" style={`background: hsl(${190 + i * 22} 90% 60%)`}>{p[0]}</span>
+              <span class="flex-1">{p}</span>
+              <span class="font-mono text-xs text-cyan flex items-center gap-1">✓ auto-invited</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="order-1 lg:order-2 reveal" style="--d:120ms">
+        <p class="label mb-3">// 02 · HoneyDue Always Invite</p>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-5">Your people, <span class="text-cyan">always</span> in the room.</h2>
+        <p class="text-mist text-lg mb-6">Some teammates need to be on certain meetings, every time. Always Invite makes sure that whenever <em>you</em> are invited to one of those meetings, <em>they</em> are invited too. No more “wait, why wasn’t Priya on this?”</p>
+        <ul class="space-y-3 text-snow/90">
+          <li class="flex gap-3"><span class="text-cyan">✦</span> Set the rule once for the meetings that matter</li>
+          <li class="flex gap-3"><span class="text-cyan">✦</span> Your team is added automatically when you are invited</li>
+          <li class="flex gap-3"><span class="text-cyan">✦</span> Fewer missed meetings, fewer awkward forwards</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR SYNC -->
+  <section class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="label mb-3" style="color:#ffb020">// 03 · HoneyDue Calendar Sync</p>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-5">Busy at work. <span class="text-honey">Nothing else</span> leaks.</h2>
+        <p class="text-mist text-lg mb-6">A macOS menu bar app that syncs sanitised work calendar blocks to your personal or family calendar, so your family sees when you are busy, but never why. No meeting details leak through.</p>
+        <ul class="space-y-3 text-snow/90">
+          <li class="flex gap-3"><span class="text-honey">✦</span> Lives quietly in your macOS menu bar</li>
+          <li class="flex gap-3"><span class="text-honey">✦</span> Work blocks become plain “Busy” blocks</li>
+          <li class="flex gap-3"><span class="text-honey">✦</span> Titles, attendees and notes never leave your work calendar</li>
+        </ul>
+      </div>
+      <div class="card c-honey p-8 reveal" data-tilt style="--d:120ms">
+        <div class="grid grid-cols-[1fr_auto_1fr] gap-4 items-start font-mono text-xs">
+          <div>
+            <p class="text-mist mb-3">Work calendar</p>
+            <div class="space-y-2">
+              <div class="rounded-md bg-cyan/20 border border-cyan/40 px-3 py-3 text-snow">Board prep: Q3 numbers</div>
+              <div class="rounded-md bg-violet/20 border border-violet/40 px-3 py-3 text-snow">1:1 · Confidential</div>
+              <div class="rounded-md bg-cyan/20 border border-cyan/40 px-3 py-3 text-snow">Customer deep dive</div>
+            </div>
+          </div>
+          <div class="self-center text-honey text-2xl flex flex-col gap-3 pt-8">
+            <span style="animation: flyAcross 3s ease-in-out infinite; --dx: 14px">➜</span>
+            <span style="animation: flyAcross 3s ease-in-out .5s infinite; --dx: 14px">➜</span>
+            <span style="animation: flyAcross 3s ease-in-out 1s infinite; --dx: 14px">➜</span>
+          </div>
+          <div>
+            <p class="text-mist mb-3">Family calendar</p>
+            <div class="space-y-2">
+              <div class="rounded-md bg-honey/15 border border-honey/40 px-3 py-3 text-honey">Busy</div>
+              <div class="rounded-md bg-honey/15 border border-honey/40 px-3 py-3 text-honey">Busy</div>
+              <div class="rounded-md bg-honey/15 border border-honey/40 px-3 py-3 text-honey">Busy</div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-6 text-center font-mono text-xs text-mist">🔒 details stay where they belong</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE COMING -->
+  <section class="max-w-5xl mx-auto px-5 md:px-8 py-24 text-center reveal">
+    <div class="card c-cyan p-10 md:p-14">
+      <p class="label mb-3">// what’s next</p>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">More tools for professionals are on the way.</h2>
+      <p class="text-mist text-lg mb-8 max-w-2xl mx-auto">Versingo Technologies will keep building practical, privacy-respecting applications, plus a few other interesting things. Have a workflow that drives you crazy? Tell us.</p>
+      <a href="/contact/" class="btn btn-solid">Share an idea</a>
+    </div>
+  </section>
+</Layout>

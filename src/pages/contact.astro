@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../site';
+
+const ways = [
+  { c: 'cyan', t: 'Email', d: SITE.email, href: `mailto:${SITE.email}`, note: 'Business, partnerships, press, and everything else.' },
+  { c: 'violet', t: 'GitHub', d: '@007Style', href: SITE.github, note: 'Open-source projects and what we are tinkering with.' },
+  { c: 'coral', t: 'Daneyand', d: '007style.github.io', href: SITE.personal, note: 'Talks, videos, music, and the person behind the AI demos.' },
+];
+---
+
+<Layout title="Contact" accent="cyan" description="Get in touch with Versingo: partnerships, speaking, early access, or just to say hi.">
+  <PageHero label="contact" colors={['#04c2f0', '#8b5cf6', '#ff5d73']} subtitle="Partnerships, speaking, early access to our tools, or news about the games. Pick the door that suits you.">
+    <Fragment slot="title">Say <span class="gradient-text">hello</span>.</Fragment>
+    <a href={`mailto:${SITE.email}`} class="btn btn-solid">Email us</a>
+  </PageHero>
+
+  <section class="max-w-6xl mx-auto px-5 md:px-8 py-10">
+    <div class="grid md:grid-cols-3 gap-6">
+      {ways.map((w, i) => (
+        <a href={w.href} rel="noopener" data-tilt class={`card c-${w.c} p-8 block reveal group`} style={`--d:${i * 120}ms`}>
+          <p class="label mb-3" style="color: rgb(var(--c))">{w.t}</p>
+          <p class="text-xl font-bold mb-3 break-all">{w.d}</p>
+          <p class="text-mist">{w.note}</p>
+          <span class="inline-block mt-6 font-mono text-sm transition-transform group-hover:translate-x-2" style="color: rgb(var(--c))">Open →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

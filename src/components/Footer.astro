@@ -1,0 +1,30 @@
+---
+import { SITE } from '../site';
+---
+<footer class="relative z-10 border-t border-white/10 mt-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-14 grid gap-10 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <img src="/img/wordmark-light.png" alt="Versingo" class="h-8 w-auto mb-4" width="170" height="32" loading="lazy" />
+      <p class="text-mist max-w-sm">A family-built technology company. Software for professionals, AI showcases, and curated games.</p>
+    </div>
+    <div>
+      <h3 class="label mb-4">Explore</h3>
+      <ul class="space-y-2 text-mist">
+        <li><a class="hover:text-cyan" href="/technologies/">Versingo Technologies</a></li>
+        <li><a class="hover:text-violet" href="/ai/">Versingo AI</a></li>
+        <li><a class="hover:text-coral" href="/games/">Versingo Games</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="label mb-4">Company</h3>
+      <ul class="space-y-2 text-mist">
+        <li><a class="hover:text-white" href="/about/">About</a></li>
+        <li><a class="hover:text-white" href="/contact/">Contact</a></li>
+        <li><a class="hover:text-white" href={SITE.github} rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/5 py-6 text-center font-mono text-xs text-mist/70">
+    © {new Date().getFullYear()} Versingo
+  </div>
+</footer>

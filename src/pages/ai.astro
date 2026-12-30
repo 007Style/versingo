@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const lines = [
+  ['$', 'versingo ai --showcase', 'text-violet'],
+  ['›', 'loading imagination…', 'text-mist'],
+  ['›', 'connecting models, data and a little mischief', 'text-mist'],
+  ['✓', 'demo ready. Try it live.', 'text-cyan'],
+];
+const showcases = [
+  { n: '01', t: 'Live showcases', d: 'Interactive AI demos you can poke at, built to explain what is possible without a single slide of jargon.' },
+  { n: '02', t: 'Talks & stage demos', d: 'Material shaped on conference stages, where the best test of an idea is a room full of curious people.' },
+  { n: '03', t: 'Experiments', d: 'Small, weird, useful AI applications built fast and shared openly. Some become products, some stay playful.' },
+];
+---
+
+<Layout title="Versingo AI" accent="violet" description="Versingo AI builds AI applications and showcases, shaped by real conference stages and real-world experience.">
+  <PageHero label="versingo ai" colors={['#8b5cf6', '#04c2f0', '#c4b5fd']} subtitle="AI applications built to be experienced, not just described. Showcases, demos and experiments from a team that explains AI for a living.">
+    <Fragment slot="title">AI you can <span class="gradient-text">see</span>, touch and <span class="text-violet">trust</span>.</Fragment>
+    <a href="#showcases" class="btn btn-solid">What we’re building ↓</a>
+    <a href="/contact/" class="btn btn-ghost">Book a talk or demo</a>
+  </PageHero>
+
+  <section class="max-w-7xl mx-auto px-5 md:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <p class="label mb-3">// the idea</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-5">Showcases with a <span class="text-violet">point of view</span>.</h2>
+      <p class="text-mist text-lg mb-5">Versingo AI is where we build AI applications in the open. Many are showcases: working demonstrations that make an abstract capability tangible.</p>
+      <p class="text-mist text-lg">It leans on Daneyand’s experience as a well-known professional CTO and AI conference presenter, which means the demos are practical, the opinions are earned, and the explanations are plain English.</p>
+    </div>
+    <div class="reveal" style="--d:120ms">
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-full bg-violet/20 blur-3xl"></div>
+        <div class="card c-violet relative font-mono text-sm" data-tilt>
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
+            <span class="w-3 h-3 rounded-full bg-coral"></span><span class="w-3 h-3 rounded-full bg-honey"></span><span class="w-3 h-3 rounded-full bg-cyan"></span>
+            <span class="ml-3 text-mist text-xs">versingo-ai — demo</span>
+          </div>
+          <div class="p-6 space-y-3 min-h-[13rem]">
+            {lines.map(([sym, text, color], i) => (
+              <p class={color} style={`opacity:0; animation: pop .5s ease ${0.4 + i * 0.9}s forwards`}><span class="text-violet mr-2">{sym}</span>{text}</p>
+            ))}
+            <p class="text-violet"><span class="mr-2">▌</span><span class="animate-blink">_</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcases" class="max-w-7xl mx-auto px-5 md:px-8 py-16 scroll-mt-20">
+    <div class="grid md:grid-cols-3 gap-6">
+      {showcases.map((s, i) => (
+        <div class="card c-violet p-8 reveal" data-tilt style={`--d:${i * 120}ms`}>
+          <p class="font-mono text-4xl font-bold text-violet/40 mb-4">{s.n}</p>
+          <h3 class="text-xl font-bold mb-3">{s.t}</h3>
+          <p class="text-mist">{s.d}</p>
+          <p class="mt-6 font-mono text-xs text-violet">● coming soon</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-5 md:px-8 py-24 text-center reveal">
+    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-5">Want an <span class="text-violet">AI showcase</span> for your event?</h2>
+    <p class="text-mist text-lg mb-8">Conferences, team offsites, customer events. Let’s talk about what would wow your audience.</p>
+    <a href="/contact/" class="btn btn-solid">Start the conversation</a>
+  </section>
+</Layout>

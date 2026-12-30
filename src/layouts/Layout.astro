@@ -1,0 +1,94 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../site';
+
+const { title, description = 'Versingo is a family-built technology company: software for professionals, AI showcases, and curated games.', accent = 'cyan' } = Astro.props;
+const fullTitle = title === 'Versingo' ? 'Versingo — Technologies · AI · Games' : `${title} · Versingo`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050b1a" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.url}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-accent={accent}>
+    <div id="spotlight"></div>
+    <Nav />
+    <main class="relative z-10"><slot /></main>
+    <Footer />
+    <script>
+      // Scroll reveal
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Cursor spotlight
+      addEventListener('pointermove', (e) => {
+        document.documentElement.style.setProperty('--sx', e.clientX + 'px');
+        document.documentElement.style.setProperty('--sy', e.clientY + 'px');
+      }, { passive: true });
+
+      // 3D tilt + glare on cards
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+            el.style.setProperty('--ry', (px - 0.5) * 10 + 'deg');
+            el.style.setProperty('--rx', (0.5 - py) * 10 + 'deg');
+            el.style.setProperty('--mx', px * 100 + '%');
+            el.style.setProperty('--my', py * 100 + '%');
+          });
+          el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+        });
+      }
+
+      // Typewriter: <span data-typewriter='["a","b"]'>
+      document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((el) => {
+        const phrases: string[] = JSON.parse(el.dataset.typewriter!);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = phrases[0]; return; }
+        let p = 0, i = 0, del = false;
+        const tick = () => {
+          const full = phrases[p];
+          i += del ? -1 : 1;
+          el.textContent = full.slice(0, i);
+          let delay = del ? 28 : 55;
+          if (!del && i === full.length) { del = true; delay = 1800; }
+          else if (del && i === 0) { del = false; p = (p + 1) % phrases.length; delay = 400; }
+          setTimeout(tick, delay);
+        };
+        tick();
+      });
+
+      // Mobile menu + nav background on scroll
+      const btn = document.getElementById('menu-btn')!, menu = document.getElementById('mobile-menu')!, nav = document.getElementById('nav')!;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        menu.classList.toggle('flex', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      const onScroll = () => nav.classList.toggle('bg-ink/80', scrollY > 20);
+      nav.classList.add('backdrop-blur-md');
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    </script>
+  </body>
+</html>

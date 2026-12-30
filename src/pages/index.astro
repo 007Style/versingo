@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NetworkBg from '../components/NetworkBg.astro';
+import VMark from '../components/VMark.astro';
+
+const divisions = [
+  { href: '/technologies/', c: 'cyan', name: 'Versingo Technologies', tag: 'Software for professionals', text: 'Local-first business software that respects your privacy: smarter outreach, always-on meeting invites, and calendars that keep your work out of your family life.', cta: 'Explore the tools', icon: 'M4 6h16M4 12h10M4 18h16' },
+  { href: '/ai/', c: 'violet', name: 'Versingo AI', tag: 'Showcases & experiments', text: 'AI applications built to be seen: live showcases, demos and talks that turn what is possible into something you can play with.', cta: 'See the AI work', icon: 'M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8l2 2M18 6l-2 2M8 16l-2 2' },
+  { href: '/games/', c: 'coral', name: 'Versingo Games', tag: 'Curated, kid-made iOS fun', text: 'Two kids, Deklin and Daney, build iOS games with AI. Opinionated, curated and genuinely fun. Definitely not AI slop.', cta: 'Meet the players', icon: 'M6 12h4m-2-2v4m8-1h.01m2-2h.01M7 7h10a4 4 0 014 4v2a4 4 0 01-4 4l-2-2H9l-2 2a4 4 0 01-4-4v-2a4 4 0 014-4z' },
+];
+
+const tags = ['HoneyDue-Flow', 'Always Invite', 'Calendar Sync', 'AI showcases', 'iOS games', 'Local-first', 'Private by design', 'Curated, not slop', 'Family built'];
+
+const values = [
+  { c: 'cyan', title: 'Private by design', text: 'Our tools run on your computer. No server, no account, no telemetry.' },
+  { c: 'violet', title: 'Opinionated AI', text: 'AI does the heavy lifting; humans make the taste calls. Everything is curated.' },
+  { c: 'coral', title: 'Built by a family', text: 'Two founders, two kids, one very busy dinner table.' },
+];
+---
+
+<Layout title="Versingo">
+  <!-- HERO -->
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <NetworkBg />
+    <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink to-transparent"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-24 grid lg:grid-cols-5 gap-10 items-center w-full">
+      <div class="lg:col-span-3">
+        <p class="label mb-6 reveal">// a family-built technology company</p>
+        <h1 class="text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-[0.95] reveal" style="--d:80ms">
+          <span class="text-cyan">Software.</span><br />
+          <span class="text-violet">AI.</span>{" "}<span class="text-coral">Games.</span>
+        </h1>
+        <p class="mt-8 text-lg md:text-xl text-mist max-w-xl reveal" style="--d:160ms">
+          Versingo builds tools for professionals, AI showcases that make people say “wait, it can do <em>that</em>?”, and iOS games made by kids and curated with taste.
+        </p>
+        <p class="mt-6 font-mono text-sm md:text-base text-snow/90 h-6 reveal" style="--d:220ms">
+          <span class="text-cyan">&gt;</span> <span data-typewriter='["building tools for professionals","showcasing what AI can really do","shipping games the kids actually play","keeping your data on your machine"]'></span><span class="animate-blink text-cyan">▌</span>
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3 reveal" style="--d:300ms">
+          <a href="#divisions" class="btn btn-solid">Explore Versingo ↓</a>
+          <a href="/about/" class="btn btn-ghost">Meet the founders</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 relative flex items-center justify-center min-h-[18rem]">
+        <div class="absolute w-72 h-72 md:w-96 md:h-96 rounded-full border border-cyan/20 animate-spin-slow">
+          <span class="absolute -top-2 left-1/2 w-4 h-4 rounded-full bg-violet shadow-[0_0_20px_#8b5cf6]"></span>
+          <span class="absolute bottom-6 -left-2 w-3 h-3 rounded-full bg-coral shadow-[0_0_20px_#ff5d73]"></span>
+        </div>
+        <div class="absolute w-52 h-52 md:w-72 md:h-72 rounded-full border border-dashed border-honey/25 animate-spin-rev">
+          <span class="absolute top-1/2 -right-2 w-3 h-3 rounded-full bg-honey shadow-[0_0_20px_#ffb020]"></span>
+        </div>
+        <div class="absolute w-40 h-40 rounded-full bg-cyan/20" style="animation: pulseRing 3.5s ease-out infinite"></div>
+        <div class="animate-float w-56 md:w-72 relative"><VMark class="w-full drop-shadow-[0_0_40px_rgba(4,194,240,0.35)]" /></div>
+      </div>
+    </div>
+    <a href="#marquee" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-mist font-mono text-xs" aria-label="Scroll down">
+      scroll <span class="w-px h-10 bg-gradient-to-b from-mist to-transparent" style="animation: bounceY 1.8s ease-in-out infinite"></span>
+    </a>
+  </section>
+
+  <!-- MARQUEE -->
+  <section id="marquee" class="border-y border-white/10 bg-white/[0.02] overflow-hidden py-5">
+    <div class="flex w-max animate-marquee gap-10 font-mono text-sm uppercase tracking-widest text-mist whitespace-nowrap">
+      {[...tags, ...tags].map((t, i) => <span class="flex items-center gap-10">{t}<span class:list={['text-lg', ['text-cyan', 'text-violet', 'text-coral', 'text-honey'][i % 4]]}>◆</span></span>)}
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section id="divisions" class="max-w-7xl mx-auto px-5 md:px-8 pt-28">
+    <p class="label mb-4 reveal">// three parts, one company</p>
+    <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-14 reveal" style="--d:80ms">Pick your <span class="gradient-text">adventure</span>.</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {divisions.map((d, i) => (
+        <a href={d.href} data-tilt class={`card c-${d.c} p-8 flex flex-col reveal group`} style={`--d:${i * 120}ms`}>
+          <div class="w-14 h-14 rounded-xl grid place-items-center mb-6 border border-white/10" style="background: rgb(var(--c) / 0.12); color: rgb(var(--c))">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={d.icon} /></svg>
+          </div>
+          <p class="label mb-2" style="color: rgb(var(--c))">{d.tag}</p>
+          <h3 class="text-2xl font-bold mb-3">{d.name}</h3>
+          <p class="text-mist leading-relaxed flex-1">{d.text}</p>
+          <span class="mt-8 font-mono text-sm font-semibold inline-flex items-center gap-2" style="color: rgb(var(--c))">{d.cta} <span class="transition-transform group-hover:translate-x-2">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- HONEYDUE SPOTLIGHT -->
+  <section class="max-w-7xl mx-auto px-5 md:px-8 pt-32" data-accent="honey">
+    <div class="card c-honey p-8 md:p-14 grid lg:grid-cols-2 gap-12 items-center reveal">
+      <div>
+        <p class="label mb-4" style="color:#ffb020">// spotlight · HoneyDue-Flow</p>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-5">Never let a good lead go <span class="text-honey">cold</span>.</h2>
+        <p class="text-mist text-lg mb-8">A desktop follow-up engine for professional sellers. Put a contact into a cadence and HoneyDue-Flow sends the email, nudges you for the LinkedIn message, and reminds you to call, all processed locally on your computer.</p>
+        <a href="/technologies/" class="btn" style="--accent:#ffb020; --accent-rgb:255 176 32">See all HoneyDue tools →</a>
+      </div>
+      <div class="flex flex-wrap lg:flex-nowrap items-center justify-center gap-3 font-mono text-sm" style="--c:255 176 32; --c-solid:#ffb020">
+        {[['✉️', 'Email', 'day 0'], ['💼', 'LinkedIn', 'day 3'], ['📞', 'Call', 'day 5'], ['✉️', 'Email', 'day 8']].map(([e, n, d], i) => (
+          <>
+            <div class="rounded-xl border border-white/20 bg-white/5 px-4 py-5 text-center min-w-[5.5rem]" style={`animation: stepLight 8s ease-in-out ${i * 2}s infinite`}>
+              <div class="text-2xl mb-1">{e}</div><div class="text-snow">{n}</div><div class="text-mist text-xs">{d}</div>
+            </div>
+            {i < 3 && <span class="text-honey/60">→</span>}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="max-w-7xl mx-auto px-5 md:px-8 pt-32">
+    <div class="grid md:grid-cols-3 gap-6">
+      {values.map((v, i) => (
+        <div class={`c-${v.c} reveal`} style={`--d:${i * 120}ms`}>
+          <div class="h-1 w-12 rounded mb-5" style="background: rgb(var(--c))"></div>
+          <h3 class="text-xl font-bold mb-2">{v.title}</h3>
+          <p class="text-mist">{v.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-5xl mx-auto px-5 md:px-8 pt-32 text-center reveal">
+    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">Let’s build something <span class="gradient-text">worth playing with</span>.</h2>
+    <p class="mt-6 text-mist text-lg">Questions, collaborations, speaking, or just saying hi.</p>
+    <div class="mt-9 flex justify-center gap-3 flex-wrap">
+      <a href="/contact/" class="btn btn-solid">Get in touch</a>
+      <a href="/about/" class="btn btn-ghost">Our story</a>
+    </div>
+  </section>
+</Layout>

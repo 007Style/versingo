@@ -1,0 +1,14 @@
+---
+import NetworkBg from './NetworkBg.astro';
+const { label, title, subtitle, colors } = Astro.props;
+---
+<section class="relative overflow-hidden pt-36 pb-24 md:pt-44 md:pb-32">
+  <NetworkBg colors={colors} density={0.7} />
+  <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-5 md:px-8">
+    <p class="label mb-5 reveal">// {label}</p>
+    <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.02] reveal" style="--d:80ms"><slot name="title">{title}</slot></h1>
+    <p class="mt-7 text-lg md:text-xl text-mist max-w-2xl reveal" style="--d:160ms">{subtitle}</p>
+    <div class="mt-9 flex flex-wrap gap-3 reveal" style="--d:240ms"><slot /></div>
+  </div>
+</section>

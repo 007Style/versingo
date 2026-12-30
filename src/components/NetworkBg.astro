@@ -1,0 +1,68 @@
+---
+// Interactive particle network. Colors come from the `colors` prop (CSS color strings).
+const { colors = ['#04c2f0', '#8b5cf6', '#ffb020', '#ff5d73'], density = 1 } = Astro.props;
+---
+<canvas class="network-bg absolute inset-0 w-full h-full" data-colors={JSON.stringify(colors)} data-density={density} aria-hidden="true"></canvas>
+<script>
+  document.querySelectorAll<HTMLCanvasElement>('canvas.network-bg').forEach((canvas) => {
+    const ctx = canvas.getContext('2d')!;
+    const colors: string[] = JSON.parse(canvas.dataset.colors!);
+    const density = parseFloat(canvas.dataset.density || '1');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, dpr = 1, nodes: any[] = [], raf = 0, visible = true;
+    const mouse = { x: -9999, y: -9999 };
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(110, Math.floor((w * h) / 14000 * density));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 1.8 + 0.8,
+        c: colors[Math.floor(Math.random() * colors.length)],
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (!reduce) {
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+          const dx = a.x - mouse.x, dy = a.y - mouse.y, d = Math.hypot(dx, dy);
+          if (d < 140) { a.x += (dx / d) * 1.4; a.y += (dy / d) * 1.4; }
+        }
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) {
+            ctx.strokeStyle = a.c; ctx.globalAlpha = (1 - d / 130) * 0.28; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 0.9; ctx.fillStyle = a.c;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (!reduce && visible) raf = requestAnimationFrame(draw);
+    }
+
+    const parent = canvas.parentElement!;
+    parent.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    parent.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    }).observe(canvas);
+    new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
+    resize(); draw();
+  });
+</script>

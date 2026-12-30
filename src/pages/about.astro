@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import VMark from '../components/VMark.astro';
+import { SITE } from '../site';
+
+const founders = [
+  { initials: 'DS', name: 'Daneyand “DJ” Singley', role: 'Co-founder · Well-known professional CTO', c: 'cyan',
+    text: 'A well-known professional CTO, open-source builder and AI conference presenter, who also DJs and skis hard. Daneyand leads the technology and AI sides of Versingo and makes the demos people remember.',
+    link: SITE.personal, linkText: '007style.github.io' },
+  { initials: 'B', name: 'Bethany', role: 'Co-founder · Executive & co-owner of Togethersolve', c: 'honey',
+    text: 'A professional’s professional. Bethany is an executive and co-owner of Togethersolve, an energy company, and brings a real operator’s eye to what business software has to do to be worth using.',
+    link: 'https://togethersolve.com', linkText: 'togethersolve.com' },
+];
+---
+
+<Layout title="About" accent="cyan" description="Versingo is founded by Daneyand and Bethany, a husband-and-wife team, with a games studio run by their kids, Deklin and Daney.">
+  <PageHero label="about versingo" colors={['#04c2f0', '#ffb020', '#8b5cf6', '#ff5d73']} subtitle="Versingo is founded by a husband and wife, and it shows. Three parts, one family, and a shared belief that technology should be useful, private and fun.">
+    <Fragment slot="title">A <span class="gradient-text">family</span> company, on purpose.</Fragment>
+  </PageHero>
+
+  <section class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+    <div class="grid md:grid-cols-2 gap-6">
+      {founders.map((f, i) => (
+        <div class={`card c-${f.c} p-8 reveal`} data-tilt style={`--d:${i * 120}ms`}>
+          <div class="flex items-center gap-5 mb-6">
+            <div class="relative w-24 h-24 shrink-0">
+              <div class="absolute inset-0 rounded-full animate-spin-slow" style="background: conic-gradient(rgb(var(--c)), transparent 60%, rgb(var(--c)))"></div>
+              <div class="absolute inset-[3px] rounded-full bg-ink grid place-items-center text-3xl font-bold" style="color: rgb(var(--c))">{f.initials}</div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold">{f.name}</h3>
+              <p class="font-mono text-xs mt-1" style="color: rgb(var(--c))">{f.role}</p>
+            </div>
+          </div>
+          <p class="text-mist leading-relaxed">{f.text}</p>
+          {f.link && <a href={f.link} rel="noopener" class="inline-block mt-5 font-mono text-sm hover:underline" style="color: rgb(var(--c))">{f.linkText} ↗</a>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-5 md:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <p class="label mb-3">// three parts</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8">One V. <span class="text-cyan">Two halves.</span> Three divisions.</h2>
+      <div class="space-y-4">
+        <a href="/technologies/" class="block card c-cyan p-5 hover:translate-x-1 transition-transform"><span class="font-bold text-cyan">Technologies</span><span class="text-mist"> · software for professionals, starting with HoneyDue</span></a>
+        <a href="/ai/" class="block card c-violet p-5 hover:translate-x-1 transition-transform"><span class="font-bold text-violet">AI</span><span class="text-mist"> · showcases, demos and experiments</span></a>
+        <a href="/games/" class="block card c-coral p-5 hover:translate-x-1 transition-transform"><span class="font-bold text-coral">Games</span><span class="text-mist"> · curated iOS games by Deklin and Daney</span></a>
+      </div>
+    </div>
+    <div class="reveal flex justify-center" style="--d:120ms">
+      <div class="w-72 animate-float"><VMark class="w-full drop-shadow-[0_0_40px_rgba(4,194,240,0.3)]" /></div>
+    </div>
+  </section>
+</Layout>

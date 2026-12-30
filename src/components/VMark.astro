@@ -1,0 +1,16 @@
+---
+// The Versingo split-V mark as inline SVG so each half can animate on its own.
+const { class: cls = '', animate = true } = Astro.props;
+---
+<svg viewBox="360 263 816 576" class={cls} role="img" aria-label="Versingo V mark" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="vglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
+  </defs>
+  <g class:list={[animate && 'v-left']}>
+    <polygon points="370,273 568,273 758,630 660,829" fill="#ffffff" />
+  </g>
+  <g class:list={[animate && 'v-right']}>
+    <polygon points="961,273 1166,273 869,828 675,828" fill="#04c2f0" filter="url(#vglow)" opacity="0.55" />
+    <polygon points="961,273 1166,273 869,828 675,828" fill="#04c2f0" />
+  </g>
+</svg>
